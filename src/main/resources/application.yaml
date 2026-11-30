@@ -1,0 +1,31 @@
+server:
+  port: 6600
+
+spring:
+  application:
+    name: spring-excel-processing
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/excel_storage
+    username: ${LOCAL_POSTGRES_USERNAME:user}
+    password: ${LOCAL_POSTGRES_PASSWORD:pass}
+
+  jpa:
+    show-sql: false
+    open-in-view: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: update
+
+springdoc:
+  api-docs:
+    enabled: true
+    version: openapi_3_0
+  swagger-ui:
+    enabled: true
+    tags-sorter: alpha
+    operationsSorter: alpha
+    default-models-expand-depth: -1
